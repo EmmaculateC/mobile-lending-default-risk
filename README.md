@@ -1,16 +1,17 @@
 # Mobile Micro-Lending Default Prediction & Underwriting
 
-A behavioral credit scoring system designed to intercept high-risk "loan-hopping" applicants in real time across Kenyan digital micro-lending platforms.
+A real-time behavioral credit scoring system that intercepts high-risk "loan-hopping" borrowers across Kenyan digital micro-lending platforms.
 
 ![App Preview](assets/app_preview.png)
 
 ## 1. Problem Statement
-In emerging digital credit markets like Kenya, mobile micro-lenders experience elevated Non-Performing Loan (NPL) rates driven by **"loan-hopping"**—where borrowers cycle through multiple independent mobile lending apps, defaulting on one platform while immediately applying to the next. Because traditional Credit Reference Bureau (CRB) reporting suffers from synchronization latency, digital lenders require automated, real-time behavioral risk models that evaluate application velocity, repayment history, and borrowing intensity at the point of application to intercept high-risk borrowers before disbursement.
+Digital micro-lenders in Kenya experience high Non-Performing Loan (NPL) rates. This default risk stems largely from loan-hopping, a behavior where borrowers cycle through multiple independent mobile lending apps, default on one platform, and immediately apply to the next.
+Traditional Credit Reference Bureau (CRB) reporting suffers from synchronization delays that prevent lenders from seeing recent debt across competing apps. To stop high-risk borrowers before disbursing funds, digital lenders need automated, real-time risk models that evaluate application velocity, repayment history, and borrowing intensity at the point of application.
 
 ---
 
 ## 2. Exploratory Data Analysis (Kenyan Loan Portfolio)
-Analysis across **68,654 Kenyan micro-loans** (6,540 unique borrowers) highlights a severe **1.83% NPL default rate** and clear behavioral escalation when borrowers stack concurrent unpaid loans or cycle across multiple lending platforms:
+An analysis of **68,654 Kenyan micro-loans across** 6,540 unique borrowers reveals a **1.83% NPL default rate**. Default risk escalates sharply when borrowers stack concurrent unpaid loans or cycle across multiple lending platforms.
 
 | Class Imbalance & Principal Distribution | Loan-Hopping & Concurrent Stacking |
 | :---: | :---: |
@@ -23,7 +24,7 @@ Analysis across **68,654 Kenyan micro-loans** (6,540 unique borrowers) highlight
 ---
 
 ## 3. Model Benchmarking & Evaluation Visuals
-Four classifiers were benchmarked using **5-fold customer-grouped cross-validation (`StratifiedGroupKFold`)** to prevent repeat-borrower data leakage. **XGBoost** achieved the highest Precision-Recall AUC (`0.9084`) and ROC-AUC (`0.9946`), capturing **95.31%** of defaulters at the profit-optimal rejection cutoff (`0.0650`):
+I benchmarked four classifiers using **5-fold customer-grouped cross-validation (StratifiedGroupKFold)** to prevent repeat-borrower data leakage. **XGBoost** achieved the highest Precision-Recall Area Under the Curve (PR-AUC) at (`0.9084`) and the highest Receiver Operating Characteristic Area Under the Curve (ROC-AUC) at (`0.9946`). At the profit-optimal rejection cutoff (0.0650), XGBoost captures **95.31%** of defaulters.
 
 | ROC & Precision-Recall Curves | Cost-Sensitive Profit & Approval Curve |
 | :---: | :---: |
@@ -71,7 +72,7 @@ mobile-lending-default-risk/
 ---
 
 ## 5. Environment Setup
-The codebase runs on **Python 3.11** using a standard virtual environment and `requirements.txt` (compatible with local execution and Streamlit Community Cloud).
+This project requires Python **3.11** and runs inside a standard virtual environment. The dependencies in `requirements.txt` support both local execution and deployment on Streamlit Community Cloud.
 
 1. **Create and activate the virtual environment:**
    ```bash
@@ -101,10 +102,10 @@ Run all modules from the project root directory in the following sequence:
 ---
 
 ## 7. Feature Definitions
-All temporal features are computed strictly chronologically per `customer_id` using only loans disbursed prior to the current application to prevent data leakage.
+To prevent data leakage, the pipeline computes all temporal features chronologically per `customer_id`, using only loans disbursed before the current application.
 
 * **Origination & Product Features:**
-  * `Total_Amount`: Principal amount requested and disbursed (KES).
+  * `Total_Amount`: Principal amount requested and disbursed in Kenya Shillings (KES).
   * `duration`: Scheduled repayment window in days.
   * `loan_type`: Categorical micro-loan product tier (`Type_1` through `Type_10`).
   * `New_versus_Repeat`: Borrower status indicator (`New Loan` vs. `Repeat Loan`).
