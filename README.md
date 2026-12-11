@@ -2,12 +2,39 @@
 
 A behavioral credit scoring system designed to intercept high-risk "loan-hopping" applicants in real time across Kenyan digital micro-lending platforms.
 
+![App Preview](assets/app_preview.png)
+s
 ## 1. Problem Statement
 In emerging digital credit markets like Kenya, mobile micro-lenders experience elevated Non-Performing Loan (NPL) rates driven by **"loan-hopping"**—where borrowers cycle through multiple independent mobile lending apps, defaulting on one platform while immediately applying to the next. Because traditional Credit Reference Bureau (CRB) reporting suffers from synchronization latency, digital lenders require automated, real-time behavioral risk models that evaluate application velocity, repayment history, and borrowing intensity at the point of application to intercept high-risk borrowers before disbursement.
 
 ---
 
-## 2. Directory Setup & File Placement
+## 2. Exploratory Data Analysis (Kenyan Loan Portfolio)
+Analysis across **68,654 Kenyan micro-loans** (6,540 unique borrowers) highlights a severe **1.83% NPL default rate** and clear behavioral escalation when borrowers stack concurrent unpaid loans or cycle across multiple lending platforms:
+
+| Class Imbalance & Principal Distribution | Loan-Hopping & Concurrent Stacking |
+| :---: | :---: |
+| ![Target and Amounts](assets/eda_1_target_and_amounts.png) | ![Loan Hopping Escalation](assets/eda_2_loanhopping_escalation.png) |
+
+| Product & Lender Default Comparison | Monthly Origination Volume vs. NPL Rate |
+| :---: | :---: |
+| ![Product and Lender Risk](assets/eda_3_product_and_lender_risk.png) | ![Temporal Trends](assets/eda_4_temporal_trends.png) |
+
+---
+
+## 3. Model Benchmarking & Evaluation Visuals
+Four classifiers were benchmarked using **5-fold customer-grouped cross-validation (`StratifiedGroupKFold`)** to prevent repeat-borrower data leakage. **XGBoost** achieved the highest Precision-Recall AUC (`0.9084`) and ROC-AUC (`0.9946`), capturing **95.31%** of defaulters at the profit-optimal rejection cutoff (`0.0650`):
+
+| ROC & Precision-Recall Curves | Cost-Sensitive Profit & Approval Curve |
+| :---: | :---: |
+| ![ROC and PR Curves](assets/eval_1_roc_pr_curves.png) | ![Profit Threshold Curve](assets/eval_2_profit_threshold_curve.png) |
+
+### Global SHAP Behavioral Risk Drivers
+![Global SHAP Summary](assets/eval_3_shap_summary.png)
+
+---
+
+## 4. Directory Setup & File Placement
 Create the root directory `mobile-lending-default-risk/` and organize source modules, data inputs, model artifacts, and visual outputs as follows:
 
 ```text
@@ -15,6 +42,7 @@ mobile-lending-default-risk/
 ├── app/
 │   └── app.py                          # Reactive Streamlit underwriting simulator & batch predictor
 ├── assets/
+│   ├── app_preview.png                 # Live Streamlit underwriting interface screenshot
 │   ├── eda_1_target_and_amounts.png    # Class imbalance donut & log-scale loan distribution
 │   ├── eda_2_loanhopping_escalation.png# Multi-lender hopping & concurrent loan stacking curves
 │   ├── eda_3_product_and_lender_risk.png# Product type & lender default comparison
@@ -42,7 +70,7 @@ mobile-lending-default-risk/
 
 ---
 
-## 3. Environment Setup
+## 5. Environment Setup
 The codebase runs on **Python 3.11** using a standard virtual environment and `requirements.txt` (compatible with local execution and Streamlit Community Cloud).
 
 1. **Create and activate the virtual environment:**
@@ -62,7 +90,7 @@ The codebase runs on **Python 3.11** using a standard virtual environment and `r
 
 ---
 
-## 4. Execution Order
+## 6. Execution Order
 Run all modules from the project root directory in the following sequence:
 
 1. **Exploratory Data Analysis (`python -m src.eda`):** Parses raw dates, computes causal borrower history, and saves four EDA charts to `assets/`.
@@ -72,7 +100,7 @@ Run all modules from the project root directory in the following sequence:
 
 ---
 
-## 5. Feature Definitions
+## 7. Feature Definitions
 All temporal features are computed strictly chronologically per `customer_id` using only loans disbursed prior to the current application to prevent data leakage.
 
 * **Origination & Product Features:**
@@ -94,7 +122,7 @@ All temporal features are computed strictly chronologically per `customer_id` us
 
 ---
 
-## 6. Hardware Specifications & Expected Runtime
+## 8. Hardware Specifications & Expected Runtime
 All training, cross-validation, and SHAP computations execute efficiently on standard CPU hardware without requiring a dedicated GPU.
 
 * **Reference Local Hardware:** Windows 11 laptop with Intel Core i7 CPU, 16 GB RAM, and NVIDIA Quadro T1000 GPU (CPU execution used for tabular ensembles).
