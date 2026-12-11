@@ -3,7 +3,7 @@
 A behavioral credit scoring system designed to intercept high-risk "loan-hopping" applicants in real time across Kenyan digital micro-lending platforms.
 
 ![App Preview](assets/app_preview.png)
-s
+
 ## 1. Problem Statement
 In emerging digital credit markets like Kenya, mobile micro-lenders experience elevated Non-Performing Loan (NPL) rates driven by **"loan-hopping"**—where borrowers cycle through multiple independent mobile lending apps, defaulting on one platform while immediately applying to the next. Because traditional Credit Reference Bureau (CRB) reporting suffers from synchronization latency, digital lenders require automated, real-time behavioral risk models that evaluate application velocity, repayment history, and borrowing intensity at the point of application to intercept high-risk borrowers before disbursement.
 
