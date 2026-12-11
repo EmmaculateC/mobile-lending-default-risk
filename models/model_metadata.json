@@ -1,0 +1,29 @@
+{
+  "best_model": "XGBoost",
+  "optimal_threshold": 0.065,
+  "review_band_margin": 0.08,
+  "estimated_oof_profit_kes": 92720685.69,
+  "baseline_default_rate": 0.01832,
+  "benchmark_results": [
+    {
+      "Model": "XGBoost",
+      "OOF_ROC_AUC": 0.9946,
+      "OOF_PR_AUC": 0.9084
+    },
+    {
+      "Model": "LightGBM",
+      "OOF_ROC_AUC": 0.9902,
+      "OOF_PR_AUC": 0.9076
+    },
+    {
+      "Model": "Random Forest",
+      "OOF_ROC_AUC": 0.9938,
+      "OOF_PR_AUC": 0.8598
+    },
+    {
+      "Model": "Logistic Regression",
+      "OOF_ROC_AUC": 0.9844,
+      "OOF_PR_AUC": 0.7405
+    }
+  ]
+}

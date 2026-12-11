@@ -1,0 +1,16 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Raw & intermediate datasets (keep repo lightweight)
+data/
+models/oof_predictions.csv
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
